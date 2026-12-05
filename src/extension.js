@@ -113,7 +113,7 @@ class ExtensionList extends F.Mortal {
             [K.IGM, null, x => this.menu.bar?.[K.IGN]?.toggleState(x)],
             [K.FLR, null, x => this.menu.bar?.[K.FLT]?.toggleState(x)],
             [K.BTN, x => [Icon.SET, Icon.DEL, Icon.URL][x], x => this.$onTailIconSet(x)],
-        ], null, (_v, f) => this.$onMenuChange(f === K.IGM));
+        ], null, (_v, k) => this.$onMenuChange(k === K.IGM));
     }
 
     $buildSources() {
@@ -211,7 +211,7 @@ class ExtensionList extends F.Mortal {
     }
 
     getExtensions() {
-        let ret = Main.extensionManager._extensions.values().map(x => this.extract(x)).toArray();
+        let ret = Array.from(Main.extensionManager._extensions.values(), x => this.extract(x));
         if(!this[K.IGM] && this[K.FLR]) ret = ret.filter(x => x.show);
         return ret.toSorted((a, b) => a.name.localeCompare(b.name));
     }
