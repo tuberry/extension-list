@@ -17,124 +17,124 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/ui.js:567
+#: src/ui.js:582
 msgid "Click or press ENTER to apply changes"
 msgstr "单击或按回车应用更改"
 
-#: src/prefs.js:31
+#: src/prefs.js:19
 msgid "Enable _tooltip"
 msgstr "启用提示(_T)"
 
-#: src/prefs.js:31
+#: src/prefs.js:19
 msgid "Show the tooltip for each toolbar button"
 msgstr "显示工具栏按钮提示"
 
-#: src/prefs.js:32
+#: src/prefs.js:20
 msgid "Extension state illustration"
 msgstr "扩展状态一览"
 
-#: src/prefs.js:33
+#: src/prefs.js:21
 msgid "active"
 msgstr "活动中"
 
-#: src/prefs.js:34
+#: src/prefs.js:22
 msgid "inactive"
 msgstr "未活动"
 
-#: src/prefs.js:35
+#: src/prefs.js:23
 msgid "system"
 msgstr "系统级"
 
-#: src/prefs.js:36
+#: src/prefs.js:24
 msgid "ignored"
 msgstr "已忽略"
 
-#: src/prefs.js:37
+#: src/prefs.js:25
 msgid "update"
 msgstr "有更新"
 
-#: src/prefs.js:38
+#: src/prefs.js:26
 msgid "outdated"
 msgstr "已过时"
 
-#: src/prefs.js:39
+#: src/prefs.js:27
 msgid "error"
 msgstr "有错误"
 
-#: src/prefs.js:40
+#: src/prefs.js:28
 msgid "Menu shortcuts"
 msgstr "菜单快捷键"
 
-#: src/prefs.js:41
+#: src/prefs.js:29
 msgid "trigger the toolbar button"
 msgstr "触发工具栏按钮"
 
-#: src/prefs.js:42
+#: src/prefs.js:30
 msgid "Menu item shortcuts"
 msgstr "菜单项快捷键"
 
-#: src/prefs.js:43
+#: src/prefs.js:31
 msgid "toggle extension"
 msgstr "开关扩展"
 
-#: src/prefs.js:43
+#: src/prefs.js:31
 msgid "primary/middle click"
 msgstr "主/中键"
 
-#: src/prefs.js:44
+#: src/prefs.js:32
 msgid "trigger tail button"
 msgstr "触发末尾按钮"
 
-#: src/prefs.js:44
+#: src/prefs.js:32
 msgid "secondary click"
 msgstr "副键"
 
-#: src/prefs.js:45
+#: src/prefs.js:33
 msgid "Toolbar"
 msgstr "工具栏"
 
-#: src/prefs.js:45
+#: src/prefs.js:33
 msgid "Icon"
 msgstr "图标"
 
-#: src/prefs.js:46
+#: src/prefs.js:34
 msgid "_Extension"
 msgstr "扩展(_E)"
 
-#: src/prefs.js:46
+#: src/prefs.js:34
 #, javascript-format
 msgid "Open extension <a href=\"%s\">website</a> or app"
 msgstr "打开扩展<a href=\"%s\">网站</a>或应用"
 
-#: src/prefs.js:47
+#: src/prefs.js:35
 msgid "_Filter"
 msgstr "过滤(_F)"
 
-#: src/prefs.js:47
+#: src/prefs.js:35
 msgid "Show/Hide ignored extensions, as pressing right Shift key"
 msgstr "显示或隐藏已忽略扩展，按右 Shift 键同理"
 
-#: src/prefs.js:48
+#: src/prefs.js:36
 msgid "_Remove"
 msgstr "移除(_R)"
 
-#: src/prefs.js:48
+#: src/prefs.js:36
 msgid "Toggle remove buttons in menu items"
 msgstr "切换菜单项的移除按钮"
 
-#: src/prefs.js:49
+#: src/prefs.js:37
 msgid "_Homepage"
 msgstr "主页(_H)"
 
-#: src/prefs.js:49
+#: src/prefs.js:37
 msgid "Toggle homepage buttons in menu items"
 msgstr "切换菜单项的主页按钮"
 
-#: src/prefs.js:50
+#: src/prefs.js:38
 msgid "_Ignore"
 msgstr "忽略(_I)"
 
-#: src/prefs.js:50
+#: src/prefs.js:38
 msgid "Toggle ignore/normal menu, as pressing right Ctrl key"
 msgstr "切换忽略/常规菜单，按右 Ctrl 键同理"
 

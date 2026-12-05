@@ -15,20 +15,8 @@ class ExtensionListPrefs extends UI.Page {
     }
 
     $buildWidgets() {
-        return [
-            [K.APP, new UI.App()],
-            [K.DEL, new UI.Check()],
-            [K.FLT, new UI.Check()],
-            [K.EXT, new UI.Check()],
-            [K.IGN, new UI.Check()],
-            [K.URL, new UI.Check()],
-            [K.TIP, new UI.Switch()],
-        ];
-    }
-
-    $buildUI() {
-        let img = x => new Gtk.Image({iconName: x});
-        this.$add([null, [[[_('Enable _tooltip'), _('Show the tooltip for each toolbar button')],
+        let image = x => new Gtk.Image({iconName: x});
+        return [[null, [[[_('Enable _tooltip'), _('Show the tooltip for each toolbar button')],
             new UI.Help(({m, k, h}) => [h(_('Extension state illustration')), [
                 [_('active'), '', '\u{2713}'],
                 [_('inactive')],
@@ -42,13 +30,13 @@ class ExtensionListPrefs extends UI.Page {
             ], h(_('Menu item shortcuts')), [
                 [_('toggle extension'), k('space Return'), _('primary/middle click')],
                 [_('trigger tail button'),  k('Control_L'), _('secondary click')],
-            ]]), K.TIP]]], [[[_('Toolbar')], new Gtk.Label({label: _('Icon')})], [
-            [K.EXT, [_('_Extension'), _('Open extension <a href="%s">website</a> or app').format(EGO)], K.APP],
-            [K.FLT, [_('_Filter'), _('Show/Hide ignored extensions, as pressing right Shift key')], img(Icon.ALL)],
-            [K.DEL, [_('_Remove'), _('Toggle remove buttons in menu items')], img(Icon.DEL)],
-            [K.URL, [_('_Homepage'), _('Toggle homepage buttons in menu items')], img(Icon.URL)],
-            [K.IGN, [_('_Ignore'), _('Toggle ignore/normal menu, as pressing right Ctrl key')], img(Icon.SHOW)],
-        ]]);
+            ]]), new UI.Switch(K.TIP)]]], [[[_('Toolbar')], new Gtk.Label({label: _('Icon')})], [
+            [new UI.Check(K.EXT), [_('_Extension'), _('Open extension <a href="%s">website</a> or app').format(EGO)], new UI.App(K.APP)],
+            [new UI.Check(K.FLT), [_('_Filter'), _('Show/Hide ignored extensions, as pressing right Shift key')], image(Icon.ALL)],
+            [new UI.Check(K.DEL), [_('_Remove'), _('Toggle remove buttons in menu items')], image(Icon.DEL)],
+            [new UI.Check(K.URL), [_('_Homepage'), _('Toggle homepage buttons in menu items')], image(Icon.URL)],
+            [new UI.Check(K.IGN), [_('_Ignore'), _('Toggle ignore/normal menu, as pressing right Ctrl key')], image(Icon.SHOW)],
+        ]]];
     }
 }
 
