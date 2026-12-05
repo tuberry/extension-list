@@ -72,9 +72,9 @@ export function* chunk(list, step = 2, from = 0, to = list.length) { // https://
 
 export function search(needle, haystack) { // non unicode safe: https://github.com/bevacqua/fuzzysearch/issues/18
     let i = 0, j = -1, n = needle.length, k;
-    out: for(let char, m = haystack.length; i < n; i++) {
-        char = needle[i];
-        while(++j < m) if(haystack[j] === char) { k ??= j; continue out; }
+    out: for(let code, m = haystack.length; i < n; i++) {
+        code = needle.charCodeAt(i);
+        while(++j < m) if(haystack.charCodeAt(j) === code) { k ??= j; continue out; }
         return;
     }
     return (i = j - n - k + 1) && (j = haystack.indexOf(needle, k)) > 0 ? [j, 0] : [k, i]; // [index, error]
@@ -97,14 +97,14 @@ export function enrol(klass, pspec, param) {
     return meta.length ? GObject.registerClass(Object.assign(...meta), klass) : GObject.registerClass(klass);
 }
 
-export function homolog(cat, dog, keys, cmp = (x, y, _k) => x === y) { // cat, dog: JSON-compatible object, NOTE: https://github.com/tc39/proposal-composites
+export function homolog(cat, dog, keys, cmp = (x, y, _k) => x === y) { // cat, dog: JSON-compatible object, cf. https://github.com/tc39/proposal-composites
     let list = (f, x, y) => x.length === y.length && f(x),
         dict = keys ? f => f(keys) : (f, x, y) => list(f, Object.keys(x), Object.keys(y)),
         kind = (x, y) => (t => t === kindof(y) ? t : NaN)(kindof(x));
     return Y(f => (a, b, k) => {
         switch(kind(a, b)) {
-        case 'array': return list(() => a.every((x, i) => f(x, b[i])), a, b);
-        case 'object': return dict(xs => xs.every(x => f(a[x], b[x])), a, b);
+        case 'array': return list(() => a.every((x, i) => f(x, b[i], i)), a, b);
+        case 'object': return dict(xs => xs.every(x => f(a[x], b[x], x)), a, b);
         default: return cmp(a, b, k);
         }
     })(cat, dog);
