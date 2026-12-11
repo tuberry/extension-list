@@ -106,14 +106,15 @@ class ExtensionSection extends M.DatasetSection {
 
 class ExtensionList extends F.Mortal {
     $bindSettings(gset) {
-        this.$set = new F.Setting(gset).tie(this, [K.APP], [
-            [K.TIP, null, x => this.$updateHint(x)],
-            [K.IGL, x => new Set(x)], K.EXT, K.URL, K.DEL, K.IGN, K.FLT,
-        ], null, () => this.$onToolbarSet(), [
-            [K.IGM, null, x => this.menu.bar?.[K.IGN]?.toggleState(x)],
-            [K.FLR, null, x => this.menu.bar?.[K.FLT]?.toggleState(x)],
-            [K.BTN, x => [Icon.SET, Icon.DEL, Icon.URL][x], x => this.$onTailIconSet(x)],
-        ], null, (_v, k) => this.$onMenuChange(k === K.IGM));
+        this.$set = new F.Setting(gset).tie(this,
+            [K.APP, [K.IGL, x => new Set(x), false]], [
+                K.EXT, K.URL, K.DEL, K.IGN, K.FLT,
+                [K.TIP, null, x => this.$updateHint(x)],
+            ], null, () => this.$onToolbarSet(), [
+                [K.IGM, null, x => this.menu.bar?.[K.IGN]?.toggleState(x)],
+                [K.FLR, null, x => this.menu.bar?.[K.FLT]?.toggleState(x)],
+                [K.BTN, x => [Icon.SET, Icon.DEL, Icon.URL][x], x => this.$onTailIconSet(x)],
+            ], null, (_v, k) => this.$onMenuChange(k === K.IGM));
     }
 
     $buildSources() {
@@ -183,7 +184,7 @@ class ExtensionList extends F.Mortal {
         this.$typed = text;
         this.$updateHint();
         let items = this.menu.ext._getMenuItems(), head;
-        if(text) this.$match.some(f => (head = items.filter(x => f(x.$meta.text, text)[$_](y => F.view(y, x)))[0]?.label));
+        if(text) this.$match.some(f => (head = items.filter(x => f(x.$meta.text, text)[$_](it => F.view(it, x)))[0]?.label));
         else F.view(true, ...items);
         (head ?? this.$src.tray.menu.actor).grab_key_focus();
     }
